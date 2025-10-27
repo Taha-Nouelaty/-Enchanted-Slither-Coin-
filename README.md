@@ -1,5 +1,18 @@
-this is the third week for coin snake game project
+# coin snake game
+a snake game made in godot
 
-it has coins and library and magic skins and now buried coins
+## controls
 
-for this week continuing my snake game project I added A menu and cheats with good ui and also signals for buried apples that give 5 coins 
+wasd to move the snake
+
+mouse button to buy skins and books in the library or shop
+
+## how i made this
+
+this was made using godot, this is my first project and im proud of it
+
+## week 2 updates
+
+magic skins were added to the game, they give abilities to the snake and a new way to play
+
+# enjoy!

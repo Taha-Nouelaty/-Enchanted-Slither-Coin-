@@ -1,0 +1,888 @@
+[gd_scene load_steps=27 format=3 uid="uid://cvjgcny7h8l1b"]
+
+[ext_resource type="Script" uid="uid://l5mlp40yejrn" path="res://main.gd" id="1_lwqv3"]
+[ext_resource type="PackedScene" uid="uid://rewrbmn2i188" path="res://snakesegment.tscn" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://do4yh6c5xaycn" path="res://Assets/bg.png" id="2_icrf6"]
+[ext_resource type="PackedScene" uid="uid://b36ka28vcx3dj" path="res://Scene/hud.tscn" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cym5vcev41f4w" path="res://Assets/Coins.jpeg" id="5_7mycd"]
+[ext_resource type="PackedScene" uid="uid://dwqsggnsu3bs0" path="res://game_over_menu.tscn" id="6_7mycd"]
+[ext_resource type="Texture2D" uid="uid://lkjemm7jqqxp" path="res://Assets/apple.png" id="6_272bh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg77c"]
+bg_color = Color(1, 0.7411765, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.5567541, 0.2637948, 1.92523e-07, 1)
+shadow_size = 5
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_getpj"]
+bg_color = Color(0.7664182, 0, 0.19179064, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryguw"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d13ii"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycdy4"]
+bg_color = Color(0.4, 0.35686275, 0.9411765, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.19607843, 0.11372549, 0.5686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w48qg"]
+bg_color = Color(1, 0.7411765, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 5
+border_color = Color(0.5568628, 0.2627451, 0, 1)
+shadow_size = 5
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vivmo"]
+bg_color = Color(0.5568628, 0.2627451, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 0.7411765, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2cqfq"]
+bg_color = Color(1, 0.7411765, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.5568628, 0.2627451, 0, 1)
+shadow_size = 5
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+bg_color = Color(0.3137255, 0.72156864, 0.30980393, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.17565706, 0.41275626, 0.17247984, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
+bg_color = Color(0.8452766, 0.34041294, 0.30934602, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.52772737, 0.17293078, 0.15613809, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
+bg_color = Color(0.22960192, 0.6715509, 0.703012, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.019642737, 0.48160887, 0.6338103, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kek77"]
+bg_color = Color(0.5924039, 0.48084134, 0.7903937, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.3817598, 0.27618513, 0.55123734, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxa6"]
+bg_color = Color(0.08627451, 0.40784314, 0.75686276, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.12156863, 0.047058824, 0.7294118, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
+bg_color = Color(0.9019608, 0.6, 0.22352941, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.4307536, 0.3755206, 0.12125435, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yaehf"]
+bg_color = Color(0.2553783, 0.46920156, 0.2591285, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_074og"]
+bg_color = Color(0.6, 0.9098039, 0.6, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 1, 1, 1)
+shadow_size = 5
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cegan"]
+bg_color = Color(0.2553783, 0.46920156, 0.2591285, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82xsv"]
+bg_color = Color(0.2553783, 0.46920156, 0.2591285, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_lwqv3")
+snake_scene = ExtResource("2_1bvp3")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(500, 550)
+texture = ExtResource("2_icrf6")
+
+[node name="Hud" parent="." instance=ExtResource("3_h2yge")]
+process_mode = 3
+
+[node name="MoveTimer" type="Timer" parent="."]
+wait_time = 0.1
+
+[node name="Food" type="Sprite2D" parent="."]
+position = Vector2(25, 25)
+scale = Vector2(0.25, 0.2)
+texture = ExtResource("5_7mycd")
+
+[node name="BurredFood" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.101960786)
+position = Vector2(25, 25)
+texture = ExtResource("6_272bh")
+
+[node name="GameOverMenu" parent="." instance=ExtResource("6_7mycd")]
+process_mode = 2
+visible = false
+
+[node name="main_menu" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 200.0
+offset_top = 300.0
+offset_right = 800.0
+offset_bottom = 700.0
+
+[node name="main_color" type="Panel" parent="main_menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dg77c")
+
+[node name="Label" type="Label" parent="main_menu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = -175.0
+offset_right = 122.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 5
+theme_override_font_sizes/font_size = 80
+text = "Enchanted 
+Slither Coins"
+
+[node name="Label" type="Label" parent="main_menu/Label"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 168.0
+offset_right = 177.0
+offset_bottom = 209.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 5
+theme_override_font_sizes/font_size = 40
+text = "BY Taha_N"
+
+[node name="Snakesegment" parent="main_menu" instance=ExtResource("2_1bvp3")]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 205.0
+offset_right = 450.0
+offset_bottom = 255.0
+rotation = -0.61086524
+
+[node name="Snakesegment" parent="main_menu/Snakesegment" instance=ExtResource("2_1bvp3")]
+layout_mode = 0
+offset_left = 50.0
+offset_right = 100.0
+
+[node name="Snakesegment" parent="main_menu/Snakesegment/Snakesegment" instance=ExtResource("2_1bvp3")]
+layout_mode = 0
+offset_left = 50.0
+offset_right = 100.0
+
+[node name="Snakesegment" parent="main_menu/Snakesegment/Snakesegment/Snakesegment" instance=ExtResource("2_1bvp3")]
+layout_mode = 0
+offset_top = -50.0
+offset_bottom = 0.0
+
+[node name="Snakesegment" parent="main_menu/Snakesegment/Snakesegment/Snakesegment/Snakesegment" instance=ExtResource("2_1bvp3")]
+layout_mode = 0
+offset_top = -50.0
+offset_bottom = 0.0
+
+[node name="Snakesegment" parent="main_menu/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Snakesegment" instance=ExtResource("2_1bvp3")]
+layout_mode = 0
+offset_left = 50.0
+offset_right = 100.0
+
+[node name="Snakesegment" parent="main_menu/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Snakesegment" instance=ExtResource("2_1bvp3")]
+layout_mode = 0
+offset_left = -200.0
+offset_top = 100.0
+offset_right = -150.0
+offset_bottom = 150.0
+
+[node name="Panel" type="Panel" parent="main_menu/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Snakesegment"]
+layout_mode = 0
+offset_left = -30.61502
+offset_top = 19.240788
+offset_right = 0.010040283
+offset_bottom = 31.07233
+theme_override_styles/panel = SubResource("StyleBoxFlat_getpj")
+
+[node name="Panel2" type="Panel" parent="main_menu/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Snakesegment"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 25.0
+offset_bottom = 20.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ryguw")
+
+[node name="Panel2" type="Panel" parent="main_menu/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Snakesegment/Panel2"]
+layout_mode = 0
+offset_top = 20.0
+offset_right = 15.0
+offset_bottom = 35.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_d13ii")
+
+[node name="Button" type="Button" parent="main_menu"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 275.0
+offset_right = 325.0
+offset_bottom = 375.0
+theme_override_colors/font_color = Color(16.638432, 16.638432, 16.638432, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ycdy4")
+text = "Press Start"
+
+[node name="Library" type="Control" parent="."]
+process_mode = 3
+visible = false
+z_index = 100
+anchors_preset = 0
+offset_top = 50.0
+offset_right = 1000.0
+offset_bottom = 1050.0
+mouse_filter = 2
+
+[node name="BG" type="ColorRect" parent="Library"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.4, 0.35686275, 0.9411765, 1)
+
+[node name="Panel" type="Panel" parent="Library"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 150.0
+offset_right = 800.0
+offset_bottom = 850.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48qg")
+
+[node name="container" type="VBoxContainer" parent="Library/Panel"]
+custom_minimum_size = Vector2(600, 700)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -350.0
+offset_right = 300.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="insanity" type="HBoxContainer" parent="Library/Panel/container"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Button" type="Label" parent="Library/Panel/container/insanity"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+text = "Spam"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="Button" parent="Library/Panel/container/insanity"]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_vivmo")
+text = "     5      "
+autowrap_trim_flags = 0
+
+[node name="insanity3" type="HBoxContainer" parent="Library/Panel/container"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Button" type="Label" parent="Library/Panel/container/insanity3"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+text = "Siege"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="Button" parent="Library/Panel/container/insanity3"]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_vivmo")
+text = "     20      
+"
+autowrap_trim_flags = 0
+
+[node name="insanity4" type="HBoxContainer" parent="Library/Panel/container"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Button" type="Label" parent="Library/Panel/container/insanity4"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+text = "BrainRot"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="Button" parent="Library/Panel/container/insanity4"]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_vivmo")
+text = "     67      "
+autowrap_trim_flags = 0
+
+[node name="insanity2" type="HBoxContainer" parent="Library/Panel/container"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Button" type="Label" parent="Library/Panel/container/insanity2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+text = "Taha's Yapp"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="Button" parent="Library/Panel/container/insanity2"]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_vivmo")
+text = "     100      "
+autowrap_trim_flags = 0
+
+[node name="insanity5" type="HBoxContainer" parent="Library/Panel/container"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Button" type="Label" parent="Library/Panel/container/insanity5"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+text = "RageQuit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="Button" parent="Library/Panel/container/insanity5"]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_vivmo")
+text = "     500      "
+autowrap_trim_flags = 0
+
+[node name="Label" type="Label" parent="Library/Panel/container"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 40
+text = "You dont have enough Coins!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="Button" parent="Library/Panel/container"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = SubResource("StyleBoxFlat_vivmo")
+action_mode = 0
+text = "Go back"
+
+[node name="view_book" type="Control" parent="."]
+process_mode = 3
+visible = false
+z_index = 101
+anchors_preset = 0
+offset_top = 50.0
+offset_right = 1000.0
+offset_bottom = 1050.0
+
+[node name="ColorRect" type="ColorRect" parent="view_book"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.55744594, 0.6957258, 0.7418232, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="view_book"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="view_book/ScrollContainer"]
+custom_minimum_size = Vector2(1000, 1000)
+layout_mode = 2
+alignment = 1
+
+[node name="title" type="Label" parent="view_book/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "book title
+"
+horizontal_alignment = 1
+
+[node name="story" type="Label" parent="view_book/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 30
+text = "bjuhui"
+label_settings = SubResource("LabelSettings_7mycd")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="view_book/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Go back"
+
+[node name="Skin_Shop" type="Control" parent="."]
+process_mode = 3
+visible = false
+anchors_preset = 0
+offset_left = 300.0
+offset_top = 250.0
+offset_right = 700.0
+offset_bottom = 750.0
+
+[node name="Panel" type="Panel" parent="Skin_Shop"]
+layout_mode = 0
+offset_left = -50.0
+offset_right = 450.0
+offset_bottom = 500.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_2cqfq")
+
+[node name="Label" type="Label" parent="Skin_Shop"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -91.0
+offset_top = 25.0
+offset_right = 91.0
+offset_bottom = 73.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 60
+text = "Magic Skin Shop"
+
+[node name="Regular" type="Button" parent="Skin_Shop"]
+layout_mode = 0
+offset_top = 100.0
+offset_right = 100.0
+offset_bottom = 200.0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_7mycd")
+text = "Regular 
+Skin"
+
+[node name="Fire" type="Button" parent="Skin_Shop"]
+layout_mode = 0
+offset_left = 299.0
+offset_top = 100.0
+offset_right = 399.0
+offset_bottom = 200.0
+tooltip_text = "Speeds up the snake. Costs 25 coins."
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_272bh")
+text = "Fire
+Skin"
+
+[node name="Ice" type="Button" parent="Skin_Shop"]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 100.0
+offset_right = 252.0
+offset_bottom = 200.0
+tooltip_text = "Slows down the snake. Costs 10 coins."
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_5vw27")
+text = "Ice
+Skin"
+
+[node name="Portal" type="Button" parent="Skin_Shop"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 250.0
+offset_right = 101.0
+offset_bottom = 350.0
+tooltip_text = "Makes you go through walls. 50 coins"
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_kek77")
+text = "Magic
+Skin"
+
+[node name="Water" type="Button" parent="Skin_Shop"]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 250.0
+offset_right = 252.0
+offset_bottom = 350.0
+tooltip_text = "Makes you go through yourself. 75 coins"
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_efxa6")
+text = "Water
+Skin"
+
+[node name="Gold" type="Button" parent="Skin_Shop"]
+layout_mode = 0
+offset_left = 302.0
+offset_top = 250.0
+offset_right = 402.0
+offset_bottom = 350.0
+tooltip_text = "Gives double coins. 100 coins"
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_4c57u")
+text = "Gold
+Skin"
+
+[node name="Go Back 2Button" type="Button" parent="Skin_Shop"]
+layout_mode = 0
+offset_top = 375.0
+offset_right = 400.0
+offset_bottom = 475.0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxFlat_yaehf")
+text = "Go Back To Game Menu"
+
+[node name="Radar" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_left = 800.0
+offset_top = 50.0
+offset_right = 900.0
+offset_bottom = 100.0
+
+[node name="X Cords" type="HBoxContainer" parent="Radar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Radar/X Cords"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+localize_numeral_system = false
+color = Color(1, 0.7411765, 0.15294118, 1)
+
+[node name="Label" type="Label" parent="Radar/X Cords/ColorRect"]
+layout_mode = 0
+offset_right = 1.0
+offset_bottom = 16.0
+theme_override_font_sizes/font_size = 50
+text = "X: 1"
+
+[node name="Y Cords" type="HBoxContainer" parent="Radar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_right = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Radar/Y Cords"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+localize_numeral_system = false
+color = Color(1, 0.7411765, 0.15294118, 1)
+
+[node name="Label" type="Label" parent="Radar/Y Cords/ColorRect"]
+layout_mode = 0
+offset_right = 1.0
+offset_bottom = 16.0
+theme_override_font_sizes/font_size = 50
+text = "Y: 1"
+
+[node name="Cheats" type="Control" parent="."]
+process_mode = 3
+visible = false
+anchors_preset = 0
+offset_left = 250.0
+offset_top = 300.0
+offset_right = 750.0
+offset_bottom = 800.0
+
+[node name="Panel" type="Panel" parent="Cheats"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_074og")
+
+[node name="Label" type="Label" parent="Cheats"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 25.0
+offset_right = 250.0
+offset_bottom = 75.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 45
+text = "You have unlocked Cheats!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Cheats"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 80.0
+offset_right = 250.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 25
+text = "but dont tell anyone ; )"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Go Back CheatsButton" type="Button" parent="Cheats"]
+process_mode = 3
+layout_mode = 0
+offset_left = 20.0
+offset_top = 400.0
+offset_right = 480.0
+offset_bottom = 475.0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_yaehf")
+text = "Go Back To Game Menu"
+
+[node name="500" type="Button" parent="Cheats"]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 150.0
+offset_right = 325.0
+offset_bottom = 250.0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = SubResource("StyleBoxFlat_cegan")
+text = "500"
+
+[node name="Speed Slow" type="Button" parent="Cheats"]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 275.0
+offset_right = 480.0
+offset_bottom = 365.0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_82xsv")
+text = "Speed Slow"
+
+[node name="Speed fast" type="Button" parent="Cheats"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 275.0
+offset_right = 240.0
+offset_bottom = 365.0
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_82xsv")
+text = "Speed Fast"
+
+[connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]
+[connection signal="library" from="GameOverMenu" to="." method="_on_game_over_menu_library"]
+[connection signal="restart" from="GameOverMenu" to="." method="_on_game_over_menu_restart"]
+[connection signal="skinshop" from="GameOverMenu" to="." method="_on_game_over_menu_skinshop"]
+[connection signal="pressed" from="main_menu/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Library/Panel/container/insanity/button" to="." method="_on_button_pressed_spam"]
+[connection signal="pressed" from="Library/Panel/container/insanity3/button" to="." method="_on_button_pressed_Siege"]
+[connection signal="pressed" from="Library/Panel/container/insanity4/button" to="." method="_on_button_pressed_BrainRot"]
+[connection signal="pressed" from="Library/Panel/container/insanity2/button" to="." method="_on_button_pressed_Tahas_Life"]
+[connection signal="pressed" from="Library/Panel/container/insanity5/button" to="." method="_on_button_pressed_RageQuit"]
+[connection signal="pressed" from="Library/Panel/container/button" to="." method="_on_button_pressed_goback"]
+[connection signal="pressed" from="view_book/ScrollContainer/VBoxContainer/Button" to="." method="on_closed_shop"]
+[connection signal="pressed" from="Skin_Shop/Regular" to="." method="_on_regular_pressed"]
+[connection signal="pressed" from="Skin_Shop/Fire" to="." method="_on_fire_pressed"]
+[connection signal="pressed" from="Skin_Shop/Ice" to="." method="_on_ice_pressed"]
+[connection signal="pressed" from="Skin_Shop/Portal" to="." method="_on_portal_pressed"]
+[connection signal="pressed" from="Skin_Shop/Water" to="." method="_on_water_pressed"]
+[connection signal="pressed" from="Skin_Shop/Gold" to="." method="_on_gold_pressed"]
+[connection signal="pressed" from="Skin_Shop/Go Back 2Button" to="." method="_on_go_back_2_button_pressed"]
+[connection signal="pressed" from="Cheats/Go Back CheatsButton" to="." method="_on_go_back_cheats_button_pressed"]
+[connection signal="pressed" from="Cheats/500" to="." method="_on__pressed"]
+[connection signal="pressed" from="Cheats/Speed Slow" to="." method="_on_speed_slow_pressed"]
+[connection signal="pressed" from="Cheats/Speed fast" to="." method="_on_speed_fast_pressed"]
